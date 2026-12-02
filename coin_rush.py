@@ -6,6 +6,7 @@ from settings import WINDOW_SIZE, COIN_COUNT, PLAYER_SPEED, FPS
 class CoinRush:
     def __init__(self):
         self.player = pygame.Rect(55, WINDOW_SIZE[1] // 2 - 16, 32, 32)
+        self.pos = pygame.Vector2(self.player.topleft)
         self.finish = pygame.Rect(WINDOW_SIZE[0] - 100, WINDOW_SIZE[1] // 2 - 55, 70, 110)
         self.coins = self.create_coins()
         self.ticks = 0
@@ -81,10 +82,13 @@ class CoinRush:
     def move_player(self, direction):
         horizontal_distance = round(direction.x * PLAYER_SPEED / FPS)
         vertical_distance = round(direction.y * PLAYER_SPEED / FPS)
+        self.pos.x += direction.x * PLAYER_SPEED / FPS
+        self.pos.y += direction.y * PLAYER_SPEED / FPS
 
-        self.player.x += horizontal_distance
-        self.player.y += vertical_distance
+        self.player.x = self.pos.x
+        self.player.y = self.pos.y
         self.player.clamp_ip(pygame.Rect(0, 0, WINDOW_SIZE[0], WINDOW_SIZE[1]))
+        self.pos = self.player
 
     def update(self, action=None):
         self.ticks += 1
