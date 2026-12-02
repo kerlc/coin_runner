@@ -79,8 +79,8 @@ class CoinRush:
         return directions.get(action, pygame.Vector2(0, 0)) # Default no movement
 
     def move_player(self, direction):
-        horizontal_distance = round(direction.x * PLAYER_SPEED)
-        vertical_distance = round(direction.y * PLAYER_SPEED)
+        horizontal_distance = round(direction.x * PLAYER_SPEED / FPS)
+        vertical_distance = round(direction.y * PLAYER_SPEED / FPS)
 
         self.player.x += horizontal_distance
         self.player.y += vertical_distance
