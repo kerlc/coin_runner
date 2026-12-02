@@ -2,6 +2,9 @@
 WINDOW_SIZE = (1280, 720)
 FPS = 60
 
+PLAYER_SPEED = 300
+COIN_COUNT = 2
+
 COLORS = {
     "background": (35, 40, 50),
     "player_color": (70, 170, 255),

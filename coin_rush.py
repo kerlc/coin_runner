@@ -2,16 +2,11 @@ import pygame
 import random
 import time
 
-from movement import get_keyboard_action
-from ai import get_ai_action
-from settings import WINDOW_SIZE, FPS, COLORS
-
-PLAYER_SPEED = 300
-COIN_COUNT = 15
+from settings import WINDOW_SIZE, COIN_COUNT, PLAYER_SPEED
 
 class CoinRush:
     def __init__(self):
-        self.player = pygame.Rect(55, WINDOW_SIZE[0] // 2 - 16, 32, 32)
+        self.player = pygame.Rect(55, WINDOW_SIZE[1] // 2 - 16, 32, 32)
         self.finish = pygame.Rect(WINDOW_SIZE[0] - 100, WINDOW_SIZE[1] // 2 - 55, 70, 110)
         self.coins = self.create_coins()
         self.start_time = time.perf_counter()
@@ -113,59 +108,7 @@ class CoinRush:
 
         if not self.coins and self.player.colliderect(self.finish):
             self.finish_time = time.perf_counter() - self.start_time
-            self.finish = True
+            self.finished = True
 
-    def draw(self, screen, font, big_font):
-        screen.fill(COLORS["background"])
-
-        finish_color = COLORS["finish_open"] if not self.coins else COLORS["finish_locked"]
-        pygame.draw.rect(screen, finish_color, self.finish, border_radius=8)
-        finish_text = "FINISH" if not self.coins else "LOCKED"
-        text = font.render(finish_text, True, (10, 30, 15) if not self.coins else COLORS["white"])
-        screen.blit(text, text.get_rect(center=self.finish.center))
-
-        for coin in self.coins:
-            pygame.draw.circle(screen, COLORS["coin_color"], coin.center, 10)
-            pygame.draw.circle(screen, (255, 240, 130), coin.center, 5, 2)
-
-        pygame.draw.rect(screen, COLORS["player_color"], self.player, border_radius=5)
-        pygame.draw.circle(screen, COLORS["white"], self.player.center, 5)
-
-        elapsed = self.finish_time if self.finished else time.perf_counter() - self.start_time
-        hud = font.render(
-            f"Coins: {COIN_COUNT - len(self.coins)}/{COIN_COUNT}    Time: {elapsed:.2f}s",
-            True,
-            COLORS["white"],
-        )
-        screen.blit(hud, (20, 20))
-        instructions = font.render("WASD / arrows: move    Collect all coins, then reach FINISH", True, COLORS["white"])
-        screen.blit(instructions, (20, WINDOW_SIZE[1] - 38))
-
-def main():
-    pygame.init()
-    screen = pygame.display.set_mode((WINDOW_SIZE[0], WINDOW_SIZE[1]))
-    pygame.display.set_caption("Coin rush")
-    clock = pygame.time.Clock()
-    font = pygame.font.SysFont("arial", 20)
-    big_font = pygame.font.SysFont("arial", 52, bold=True)
-    game = CoinRush()
-
-    while True:
-        dt = min(clock.tick(FPS) / 1000, 0.05)
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    pygame.quit()
-                if event.key == pygame.K_r:
-                    game.reset
-
-        action = get_ai_action(game.get_state())
-        game.update(dt, action)
-        game.draw(screen, font, big_font)
-        pygame.display.flip()
-
-if __name__ == "__main__":
-    main()
+    def elapsed(self):
+        return time.perf_counter() - self.start_time
