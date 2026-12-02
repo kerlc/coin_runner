@@ -1,5 +1,4 @@
 import pygame
-import time
 
 from settings import WINDOW_SIZE, COLORS, COIN_COUNT
 
@@ -7,7 +6,6 @@ class Renderer:
     def __init__(self, screen):
         self.screen = screen
         self.font = pygame.font.SysFont("arial", 20)
-        self.big_font = pygame.font.SysFont("arial", 52, bold=True)
 
     def draw(self, game):
         self.screen.fill(COLORS["background"])
@@ -25,9 +23,10 @@ class Renderer:
         pygame.draw.rect(self.screen, COLORS["player_color"], game.player, border_radius=5)
         pygame.draw.circle(self.screen, COLORS["white"], game.player.center, 5)
 
-        elapsed = game.finish_time if game.finished else game.elapsed()
+        time = game.get_time()
+
         hud = self.font.render(
-            f"Coins: {COIN_COUNT - len(game.coins)}/{COIN_COUNT}    Time: {elapsed:.2f}s",
+            f"Coins: {COIN_COUNT - len(game.coins)}/{COIN_COUNT}    Time: {time:.2f}s",
             True,
             COLORS["white"],
         )

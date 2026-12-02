@@ -11,13 +11,11 @@ def main():
     screen = pygame.display.set_mode((WINDOW_SIZE[0], WINDOW_SIZE[1]))
     pygame.display.set_caption("Coin rush")
     clock = pygame.time.Clock()
-    font = pygame.font.SysFont("arial", 20)
-    big_font = pygame.font.SysFont("arial", 52, bold=True)
     game = CoinRush()
     render = Renderer(screen)
 
     while True:
-        dt = min(clock.tick(FPS) / 1000, 0.05)
+        clock.tick(FPS)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -30,7 +28,7 @@ def main():
 
         # action = get_ai_action(game.get_state())
         action = get_keyboard_action()
-        game.update(dt, action)
+        game.update(action)
         render.draw(game)
         pygame.display.flip()
 

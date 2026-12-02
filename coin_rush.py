@@ -1,15 +1,14 @@
 import pygame
 import random
-import time
 
-from settings import WINDOW_SIZE, COIN_COUNT, PLAYER_SPEED
+from settings import WINDOW_SIZE, COIN_COUNT, PLAYER_SPEED, FPS
 
 class CoinRush:
     def __init__(self):
         self.player = pygame.Rect(55, WINDOW_SIZE[1] // 2 - 16, 32, 32)
         self.finish = pygame.Rect(WINDOW_SIZE[0] - 100, WINDOW_SIZE[1] // 2 - 55, 70, 110)
         self.coins = self.create_coins()
-        self.start_time = time.perf_counter()
+        self.ticks = 0
         self.finish_time = None
         self.finished = False
 
@@ -79,15 +78,16 @@ class CoinRush:
 
         return directions.get(action, pygame.Vector2(0, 0)) # Default no movement
 
-    def move_player(self, direction, dt):
-        horizontal_distance = round(direction.x * PLAYER_SPEED * dt)
-        vertical_distance = round(direction.y * PLAYER_SPEED * dt)
+    def move_player(self, direction):
+        horizontal_distance = round(direction.x * PLAYER_SPEED)
+        vertical_distance = round(direction.y * PLAYER_SPEED)
 
         self.player.x += horizontal_distance
         self.player.y += vertical_distance
         self.player.clamp_ip(pygame.Rect(0, 0, WINDOW_SIZE[0], WINDOW_SIZE[1]))
 
-    def update(self, dt, action=None):
+    def update(self, action=None):
+        self.ticks += 1
         if self.finished:
             return
         if action is None:
@@ -98,7 +98,7 @@ class CoinRush:
         if direction.length_squared():
             direction = direction.normalize()
 
-        self.move_player(direction, dt)
+        self.move_player(direction)
 
         self.coins = [
             coin
@@ -107,8 +107,8 @@ class CoinRush:
         ]
 
         if not self.coins and self.player.colliderect(self.finish):
-            self.finish_time = time.perf_counter() - self.start_time
+            self.finish_time = self.ticks / FPS
             self.finished = True
 
-    def elapsed(self):
-        return time.perf_counter() - self.start_time
+    def get_time(self):
+        return self.ticks / FPS if self.finished == False else self.finish_time
