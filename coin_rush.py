@@ -80,20 +80,20 @@ class CoinRush:
         return directions.get(action, pygame.Vector2(0, 0)) # Default no movement
 
     def move_player(self, direction):
-        horizontal_distance = round(direction.x * PLAYER_SPEED / FPS)
-        vertical_distance = round(direction.y * PLAYER_SPEED / FPS)
         self.pos.x += direction.x * PLAYER_SPEED / FPS
         self.pos.y += direction.y * PLAYER_SPEED / FPS
 
-        self.player.x = self.pos.x
-        self.player.y = self.pos.y
-        self.player.clamp_ip(pygame.Rect(0, 0, WINDOW_SIZE[0], WINDOW_SIZE[1]))
-        self.pos = self.player
+        self.pos.x = max(0, min(self.pos.x, WINDOW_SIZE[0] - self.player.width))
+        self.pos.y = max(0, min(self.pos.y, WINDOW_SIZE[1] - self.player.height))
+
+        self.player.x = round(self.pos.x)
+        self.player.y = round(self.pos.y)
 
     def update(self, action=None):
-        self.ticks += 1
         if self.finished:
             return
+        else:
+            self.ticks += 1
         if action is None:
             direction = pygame.Vector2(0, 0)
         else:

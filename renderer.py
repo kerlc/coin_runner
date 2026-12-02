@@ -23,10 +23,10 @@ class Renderer:
         pygame.draw.rect(self.screen, COLORS["player_color"], game.player, border_radius=5)
         pygame.draw.circle(self.screen, COLORS["white"], game.player.center, 5)
 
-        time = game.get_time()
+        elapsed = game.get_time()
 
         hud = self.font.render(
-            f"Coins: {COIN_COUNT - len(game.coins)}/{COIN_COUNT}    Time: {time:.2f}s",
+            f"Coins: {COIN_COUNT - len(game.coins)}/{COIN_COUNT}    Time: {elapsed:.2f}s",
             True,
             COLORS["white"],
         )

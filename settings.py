@@ -1,9 +1,9 @@
 
 WINDOW_SIZE = (1280, 720)
 
-FPS = 60
-PLAYER_SPEED = 300
-COIN_COUNT = 2
+FPS = 60 # default 60
+PLAYER_SPEED = 300 # default 300
+COIN_COUNT = 15 # default 15
 
 COLORS = {
     "background": (35, 40, 50),
