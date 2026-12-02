@@ -5,15 +5,15 @@ from settings import WINDOW_SIZE, COIN_COUNT, PLAYER_SPEED, FPS
 
 class CoinRush:
     def __init__(self):
-        self.player = pygame.Rect(55, WINDOW_SIZE[1] // 2 - 16, 32, 32)
-        self.pos = pygame.Vector2(self.player.topleft)
-        self.finish = pygame.Rect(WINDOW_SIZE[0] - 100, WINDOW_SIZE[1] // 2 - 55, 70, 110)
-        self.coins = self.create_coins()
-        self.ticks = 0
-        self.finish_time = None
-        self.finished = False
+        self.player = pygame.Rect(55, WINDOW_SIZE[1] // 2 - 16, 32, 32) # drawn player with int coords
+        self.pos = pygame.Vector2(self.player.topleft) # logic player with float coords
+        self.finish = pygame.Rect(WINDOW_SIZE[0] - 100, WINDOW_SIZE[1] // 2 - 55, 70, 110) # finish block
+        self.coins = self.create_coins() # coins
+        self.ticks = 0 # game timing
+        self.finish_time = None # finished time
+        self.finished = False # True if the player collected all coins and reached finish
 
-    def create_coins(self):
+    def create_coins(self): # Creates coins
         coins = []
         while len(coins) < COIN_COUNT:
             coin = pygame.Rect(
